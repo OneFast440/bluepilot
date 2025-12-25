@@ -85,30 +85,4 @@ class FordSettings(BrandSettings):
       pass
 
   def update_settings(self):
-    # Ensure controls reflect current Params values and are enabled/disabled appropriately.
-    # Many settings should only be changed while offroad; follow existing patterns used by other brands.
-    is_offroad = ui_state.is_offroad()
-
-    # Booleans - toggle_item_sp will read param automatically; just enable/disable based on offroad
-    for toggle in (self.human_turn_reset_toggle, self.advanced_lane_positioning_toggle, self.lanefull_mode_toggle):
-      toggle.action_item.set_enabled(is_offroad)
-
-    # Predicted Curvature Blend Ratio - show selected button and enable only offroad
-    try:
-      raw_pc = ui_state.params.get("PredictedCurvatureBlendRatio") or "0.2"
-      pc_val = float(raw_pc)
-      pc_index = self._pc_values.index(round(pc_val, 2)) if round(pc_val, 2) in self._pc_values else 0
-    except Exception:
-      pc_index = 0
-    self.predicted_curvature_item.action_item.set_selected_button(pc_index)
-    self.predicted_curvature_item.action_item.set_enabled(is_offroad)
-
-    # Lane Change Factor - same handling
-    try:
-      raw_lc = ui_state.params.get("LaneChangeFactor") or "0.5"
-      lc_val = float(raw_lc)
-      lc_index = self._lc_values.index(round(lc_val, 2)) if round(lc_val, 2) in self._lc_values else 0
-    except Exception:
-      lc_index = 0
-    self.lane_change_factor_item.action_item.set_selected_button(lc_index)
-    self.lane_change_factor_item.action_item.set_enabled(is_offroad)
+    pass
