@@ -38,7 +38,7 @@ class FordSettings(BrandSettings):
     )
 
     # Predicted Curvature Blend Ratio (0.0 - 1.0 step 0.05)
-    self._pc_values = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, .8, 0.85, 0.9, 0.95]
+    self._pc_values = [round(0.05 + i * 0.05, 2) for i in range(19)]
     pc_labels = [f"{v:.2f}" for v in self._pc_values]
     self.predicted_curvature_item = multiple_button_item_sp(
       tr("BluePilot: Predicted Curvature Blend Ratio"),
@@ -51,7 +51,7 @@ class FordSettings(BrandSettings):
     )
 
     # Lane Change Factor (0.0 - 1.0 step 0.05)
-    self._lc_values = [round(0.0 + i * 0.05, 2) for i in range(11)]  # 0.0 .. 1.00
+    self._pc_values = [round(0.05 + i * 0.05, 2) for i in range(19)]  # 0.0 .. 1.00
     lc_labels = [f"{v:.2f}" for v in self._lc_values]
     self.lane_change_factor_item = multiple_button_item_sp(
       tr("BluePilot: Lane Change Factor High"),
