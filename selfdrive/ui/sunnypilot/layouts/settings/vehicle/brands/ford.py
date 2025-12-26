@@ -10,32 +10,39 @@ class FordSettings(BrandSettings):
 
     # Boolean toggles (bound directly to Params via param=...)
     self.human_turn_reset_toggle = toggle_item_sp(
-      tr("Human Turn Reset"),
-      tr("If enabled, a human steering input will reset current automatic turn handling."),
+      tr("BluePilot: Enable Human Turn Detection"),
+      tr("If enabled,steering will reset so you don't fight the wheel making manual turns."),
       param="HumanTurnReset",
       callback=self._on_toggle_changed
     )
 
     self.advanced_lane_positioning_toggle = toggle_item_sp(
-      tr("Enable Advanced Lane Positioning"),
-      tr("Enable advanced lane positioning features (experimental)."),
+      tr("BluePilot: Enable Advanced Lane Positioning"),
+      tr("Enable custom lane positioning."),
       param="EnableAdvancedLanePositioning",
       callback=self._on_toggle_changed
     )
 
     self.lanefull_mode_toggle = toggle_item_sp(
-      tr("Enable Lanefull Mode"),
-      tr("Enable lanefull mode (full-width lane behaviors)."),
+      tr("BluePilot: Enable Lanefull Mode"),
+      tr("Enable Auto Lanefull Mode similar to legacy SunnyPilot."),
       param="EnableLanefullMode",
       callback=self._on_toggle_changed
     )
 
-    # Predicted Curvature Blend Ratio (0.20 - 0.60 step 0.1)
-    self._pc_values = [0.2, 0.3, 0.4, 0.5, 0.6]
+    self.hands_free_ui_toggle = toggle_item_sp(
+      tr("BluePilot: Enable Hands-Free UI"),
+      tr("Enables hands-free UI for supported vehicles."),
+      param="EnableHandsFreeUI",
+      callback=self._on_toggle_changed
+    )
+
+    # Predicted Curvature Blend Ratio (0.0 - 1.0 step 0.05)
+    self._pc_values = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, .8, 0.85, 0.9, 0.95]
     pc_labels = [f"{v:.2f}" for v in self._pc_values]
     self.predicted_curvature_item = multiple_button_item_sp(
-      tr("Predicted Curvature Blend Ratio"),
-      tr("Blend ratio applied to predicted curvature. Adjust reliance on predicted vs measured curvature."),
+      tr("BluePilot: Predicted Curvature Blend Ratio"),
+      tr("Adjust the blend ratio of predicted curvature"),
       pc_labels,
       button_width=160,
       callback=self._on_predicted_curvature_selected,
@@ -43,12 +50,12 @@ class FordSettings(BrandSettings):
       inline=False
     )
 
-    # Lane Change Factor (0.5 - 1.0 step 0.05)
-    self._lc_values = [round(0.5 + i * 0.05, 2) for i in range(11)]  # 0.50 .. 1.00
+    # Lane Change Factor (0.0 - 1.0 step 0.05)
+    self._lc_values = [round(0.0 + i * 0.05, 2) for i in range(11)]  # 0.0 .. 1.00
     lc_labels = [f"{v:.2f}" for v in self._lc_values]
     self.lane_change_factor_item = multiple_button_item_sp(
-      tr("Lane Change Factor"),
-      tr("Multiplier used during automated lane changes. Higher values increase aggressiveness."),
+      tr("BluePilot: Lane Change Factor High"),
+      tr("Adjust lane change curvature aggressiveness (lower = slower)."),
       lc_labels,
       button_width=80,
       callback=self._on_lane_change_factor_selected,
@@ -58,6 +65,7 @@ class FordSettings(BrandSettings):
 
     # Order shown in Ford brand settings
     self.items = [
+      self.hands_free_ui_toggle,
       self.human_turn_reset_toggle,
       self.predicted_curvature_item,
       self.lane_change_factor_item,
