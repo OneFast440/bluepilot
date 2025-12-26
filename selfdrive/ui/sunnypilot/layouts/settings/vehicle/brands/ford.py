@@ -80,16 +80,18 @@ class FordSettings(BrandSettings):
   def _on_predicted_curvature_selected(self, index: int):
     try:
       v = self._pc_values[index]
-      ui_state.params.put("PredictedCurvatureBlendRatio", str(v))
-    except Exception:
+      clean_v = f"{v:.2f}"
+      ui_state.params.put("PredictedCurvatureBlendRatio", clean_v)
+    except (IndexError, Exception):
       # defensive: ignore invalid index
       pass
 
   def _on_lane_change_factor_selected(self, index: int):
     try:
       v = self._lc_values[index]
-      ui_state.params.put("LaneChangeFactor", str(v))
-    except Exception:
+      clean_v = f"{v:.2f}"
+      ui_state.params.put("LaneChangeFactor", clean_v)
+    except (IndexError, Exception):
       pass
 
   def update_settings(self):
