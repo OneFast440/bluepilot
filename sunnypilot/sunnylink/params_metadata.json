@@ -1110,38 +1110,46 @@
     "description": ""
   },
   "PredictedCurvatureBlendRatio": {
-    "title": "Predicted Curvature Blend Ratio",
-    "description": "Blend ratio applied to predicted curvature. Adjust to change reliance on predicted curvature vs measured curvature.",
-    "min": 0.2,
-    "max": 0.6,
-    "step": 0.1
-  },
-  "LaneChangeFactor": {
-    "title": "Lane Change Factor",
-    "description": "Multiplier used during automated lane changes. Higher values increase aggressiveness.",
-    "min": 0.5,
+    "title": "BluePilot: Predicted Curvature Blend Ratio",
+    "description": "Adjust the blend ratio of predicted curvature",
+    "min": 0.0,
     "max": 1.0,
     "step": 0.05
   },
+  "LaneChangeFactor": {
+    "title": "BluePilot: Lane Change Factor High",
+    "description": "Adjust lane change curvature aggressiveness (lower = slower).",
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.05
+  },
+  "EnableHandsFreeUI": {
+    "title": "BluePilot: Enable Hands-Free UI",
+    "description": "Enables hands-free UI for supported vehicles.",
+    "options": [
+      { "value": 0, "label": "Off" },
+      { "value": 1, "label": "On" }
+    ]
+  },
   "HumanTurnReset": {
-    "title": "Human Turn Reset",
-    "description": "If enabled, a human steering input will reset the current automatic turn handling.",
+    "title": "BluePilot: Enable Human Turn Detection",
+    "description": "If enabled,steering will reset so you don't fight the wheel making manual turns.",
     "options": [
       { "value": 0, "label": "Off" },
       { "value": 1, "label": "On" }
     ]
   },
   "EnableAdvancedLanePositioning": {
-    "title": "Enable Advanced Lane Positioning",
-    "description": "Enable advanced lane positioning features (experimental).",
+    "title": "BluePilot: Enable Advanced Lane Positioning",
+    "description": "Enable custom lane positioning.",
     "options": [
       { "value": 0, "label": "Off" },
       { "value": 1, "label": "On" }
     ]
   },
   "EnableLanefullMode": {
-    "title": "Enable Lanefull Mode",
-    "description": "Enable lanefull mode (full-width lane behaviors).",
+    "title": "BluePilot: Enable Lanefull Mode",
+    "description": "Enable Auto Lanefull Mode similar to legacy SunnyPilot.",
     "options": [
       { "value": 0, "label": "Off" },
       { "value": 1, "label": "On" }
