@@ -11,7 +11,7 @@ class FordSettings(BrandSettings):
     # Boolean toggles (bound directly to Params via param=...)
     self.human_turn_reset_toggle = toggle_item_sp(
       tr("BluePilot: Enable Human Turn Detection"),
-      tr("If enabled,steering will reset so you don't fight the wheel making manual turns."),
+      tr("If enabled, steering will reset so you don't fight the wheel making manual turns."),
       param="HumanTurnReset",
       callback=self._on_toggle_changed
     )
@@ -38,7 +38,7 @@ class FordSettings(BrandSettings):
     )
 
     # Predicted Curvature Blend Ratio (0.0 - 1.0 step 0.05)
-    self._pc_values = [round(0.05 + i * 0.05, 2) for i in range(19)]
+    self._pc_values = [round(0.05 + i * 0.05, 2) for i in range(20)]
     pc_labels = [f"{v:.2f}" for v in self._pc_values]
     self.predicted_curvature_item = multiple_button_item_sp(
       tr("BluePilot: Predicted Curvature Blend Ratio"),
@@ -51,7 +51,7 @@ class FordSettings(BrandSettings):
     )
 
     # Lane Change Factor (0.0 - 1.0 step 0.05)
-    self._pc_values = [round(0.05 + i * 0.05, 2) for i in range(19)]  # 0.0 .. 1.00
+    self._lc_values = [round(0.05 + i * 0.05, 2) for i in range(20)]  # 0.0 .. 1.00
     lc_labels = [f"{v:.2f}" for v in self._lc_values]
     self.lane_change_factor_item = multiple_button_item_sp(
       tr("BluePilot: Lane Change Factor High"),
