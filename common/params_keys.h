@@ -267,9 +267,10 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     {"TorqueParamsOverrideLatAccelFactor", {PERSISTENT | BACKUP, FLOAT, "2.5"}},
 
     // NEW: SunnyLink "Other" adjustable params
+    {"EnableHandsFreeUI", {PERSISTENT | BACKUP, BOOL, "0"}},                    // On/Off
     {"HumanTurnReset", {PERSISTENT | BACKUP, BOOL, "0"}},                       // On/Off
-    {"PredictedCurvatureBlendRatio", {PERSISTENT | BACKUP, FLOAT, "0.2"}},      // 0.20 - 0.60 step 0.1
-    {"LaneChangeFactor", {PERSISTENT | BACKUP, FLOAT, "0.5"}},                  // 0.5 - 1.0 step 0.05
+    {"PredictedCurvatureBlendRatio", {PERSISTENT | BACKUP, FLOAT, "0.40"}},      // 0.0 - 1.0 step 0.05
+    {"LaneChangeFactor", {PERSISTENT | BACKUP, FLOAT, "0.85"}},                  // 0.0 - 1.0 step 0.05
     {"EnableAdvancedLanePositioning", {PERSISTENT | BACKUP, BOOL, "0"}},        // On/Off
-    {"EnableLanefullMode", {PERSISTENT | BACKUP, BOOL, "0"}},   
+    {"EnableLanefullMode", {PERSISTENT | BACKUP, BOOL, "0"}},                   // On/Off
 };
