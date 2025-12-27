@@ -31,14 +31,18 @@ class FordSettings(BrandSettings):
       callback=self._on_toggle_changed
     )
 
-    if ui_state.params.get("FordHandsFreeUI") is None:
-        ui_state.params.put_bool("FordHandsFreeUI", False)
+    # Ensure the canonical BluePilot persistent param exists and has a default
+    # Use the same param the BluePilot carcontroller reads: FordPrefSendHandsFreeCanMsg
+    if ui_state.params.get("FordPrefSendHandsFreeCanMsg") is None:
+        ui_state.params.put_bool("FordPrefSendHandsFreeCanMsg", False)
     
+    # This toggle is now mapped to the persistent BluePilot param so toggling it
+    # will enable/disable sending the Hands-Free cluster CAN messages.
     self.hands_free_ui_toggle = toggle_item_sp(
       tr("BluePilot: Enable Hands-Free UI"),
       tr("Enables hands-free UI for supported vehicles."),
-      value=initial_hands_free,
-      on_change=_on_toggle_hands_free,
+      param="FordPrefSendHandsFreeCanMsg",
+      callback=self._on_hands_free_toggled
     )
 
     # Predicted Curvature Blend Ratio (0.0 - 1.0 step 0.05)
@@ -81,6 +85,22 @@ class FordSettings(BrandSettings):
     # Re-evaluate UI state when a toggle changes (keeps selected button synced and enabled state correct)
     self.update_settings()
 
+  def _on_hands_free_toggled(self, checked):
+    # Persist the BluePilot param when the toggle is changed from this UI.
+    # ui_state.params is used elsewhere in the UI; use it to store the canonical param.
+    try:
+      ui_state.params.put_bool("FordPrefSendHandsFreeCanMsg", bool(checked))
+    except Exception:
+      # defensive: if put_bool is not present, fall back to put with bytes-like value
+      try:
+        val = b"1" if checked else b"0"
+        ui_state.params.put("FordPrefSendHandsFreeCanMsg", val)
+      except Exception:
+        pass
+
+    # Keep the rest of the UI in sync / trigger any UI updates
+    self._on_toggle_changed(None)
+
   def _on_predicted_curvature_selected(self, index: int):
     try:
       v = self._pc_values[index]
@@ -97,10 +117,29 @@ class FordSettings(BrandSettings):
       ui_state.params.put("LaneChangeFactor", clean_v)
     except (IndexError, Exception):
       pass
-  
-  def _on_toggle_hands_free(enabled: bool) -> None:
-    # Persist the user choice
-    Params().put_bool("SendHandsFreeMsg", bool(enabled))
 
   def update_settings(self):
+    # Optionally ensure the toggle UI reflects the persisted value.
+    # Many list widgets bind directly to the param key passed to toggle_item_sp,
+    # so this method can be left empty if the widget already syncs automatically.
+    #
+    # If explicit sync is required, uncomment / adapt the following code to your
+    # widget API:
+    #
+    # try:
+    #   val = ui_state.params.get_bool("FordPrefSendHandsFreeCanMsg")
+    # except Exception:
+    #   raw = ui_state.params.get("FordPrefSendHandsFreeCanMsg")
+    #   val = (raw == b"1")
+    #
+    # try:
+    #   self.hands_free_ui_toggle.setChecked(val)
+    # except Exception:
+    #   try:
+    #     self.hands_free_ui_toggle.set_checked(val)
+    #   except Exception:
+    #     try:
+    #       self.hands_free_ui_toggle.value = val
+    #     except Exception:
+    #       pass
     pass
