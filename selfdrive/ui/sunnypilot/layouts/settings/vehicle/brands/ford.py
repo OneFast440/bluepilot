@@ -2,6 +2,7 @@ from openpilot.selfdrive.ui.sunnypilot.layouts.settings.vehicle.brands.base impo
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.system.ui.lib.multilang import tr
 from openpilot.system.ui.sunnypilot.widgets.list_view import toggle_item_sp, multiple_button_item_sp
+from common.params import Params
 
 
 class FordSettings(BrandSettings):
@@ -36,8 +37,8 @@ class FordSettings(BrandSettings):
     self.hands_free_ui_toggle = toggle_item_sp(
       tr("BluePilot: Enable Hands-Free UI"),
       tr("Enables hands-free UI for supported vehicles."),
-      param="FordHandsFreeUI",
-      callback=self._on_toggle_changed
+      value=initial_hands_free,
+      on_change=_on_toggle_hands_free,
     )
 
     # Predicted Curvature Blend Ratio (0.0 - 1.0 step 0.05)
@@ -75,9 +76,6 @@ class FordSettings(BrandSettings):
       self.advanced_lane_positioning_toggle,
       self.lanefull_mode_toggle,
     ]
-
-  # Optional: migrate legacy param if it exists
-    self._sync_legacy_hands_free_param()
     
   def _on_toggle_changed(self, _):
     # Re-evaluate UI state when a toggle changes (keeps selected button synced and enabled state correct)
@@ -100,17 +98,9 @@ class FordSettings(BrandSettings):
     except (IndexError, Exception):
       pass
   
-  def _sync_legacy_hands_free_param(self):
-    """
-    Optional safety: if an old EnableHandsFreeUI param exists,
-    migrate it once to FordHandsFreeUI.
-    """
-    try:
-      legacy = ui_state.params.get_bool("EnableHandsFreeUI")
-      if legacy and not ui_state.params.get_bool("FordHandsFreeUI"):
-        ui_state.params.put_bool("FordHandsFreeUI", True)
-    except Exception:
-      pass
+  def _on_toggle_hands_free(enabled: bool) -> None:
+    # Persist the user choice
+    Params().put_bool("SendHandsFreeMsg", bool(enabled))
 
   def update_settings(self):
     pass
