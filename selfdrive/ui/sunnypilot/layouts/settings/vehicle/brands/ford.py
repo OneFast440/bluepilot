@@ -33,7 +33,7 @@ class FordSettings(BrandSettings):
     self.hands_free_ui_toggle = toggle_item_sp(
       tr("BluePilot: Enable Hands-Free UI"),
       tr("Enables hands-free UI for supported vehicles."),
-      param="EnableHandsFreeUI",
+      param="FordHandsFreeUI",
       callback=self._on_toggle_changed
     )
 
@@ -73,6 +73,9 @@ class FordSettings(BrandSettings):
       self.lanefull_mode_toggle,
     ]
 
+  # Optional: migrate legacy param if it exists
+    self._sync_legacy_hands_free_param()
+    
   def _on_toggle_changed(self, _):
     # Re-evaluate UI state when a toggle changes (keeps selected button synced and enabled state correct)
     self.update_settings()
@@ -92,6 +95,18 @@ class FordSettings(BrandSettings):
       clean_v = f"{v:.2f}"
       ui_state.params.put("LaneChangeFactor", clean_v)
     except (IndexError, Exception):
+      pass
+  
+  def _sync_legacy_hands_free_param(self):
+    """
+    Optional safety: if an old EnableHandsFreeUI param exists,
+    migrate it once to FordHandsFreeUI.
+    """
+    try:
+      legacy = ui_state.params.get_bool("EnableHandsFreeUI")
+      if legacy and not ui_state.params.get_bool("FordHandsFreeUI"):
+        ui_state.params.put_bool("FordHandsFreeUI", True)
+    except Exception:
       pass
 
   def update_settings(self):
