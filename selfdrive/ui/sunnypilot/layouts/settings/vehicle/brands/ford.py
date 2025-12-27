@@ -30,6 +30,9 @@ class FordSettings(BrandSettings):
       callback=self._on_toggle_changed
     )
 
+    if ui_state.params.get("FordHandsFreeUI") is None:
+        ui_state.params.put_bool("FordHandsFreeUI", False)
+    
     self.hands_free_ui_toggle = toggle_item_sp(
       tr("BluePilot: Enable Hands-Free UI"),
       tr("Enables hands-free UI for supported vehicles."),
