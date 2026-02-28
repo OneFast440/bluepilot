@@ -170,6 +170,7 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     {"OffroadMode", {CLEAR_ON_MANAGER_START, BOOL}},
     {"Offroad_TiciSupport", {CLEAR_ON_MANAGER_START, JSON}},
     {"OnroadScreenOffBrightness", {PERSISTENT | BACKUP, INT, "0"}},
+    {"OnroadScreenOffBrightnessMigrated", {PERSISTENT | BACKUP, STRING, "0.0"}},
     {"OnroadScreenOffTimer", {PERSISTENT | BACKUP, INT, "15"}},
     {"OnroadUploads", {PERSISTENT | BACKUP, BOOL, "1"}},
     {"QuickBootToggle", {PERSISTENT | BACKUP, BOOL, "0"}},
@@ -190,7 +191,7 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     // Model Manager params
     {"ModelManager_ActiveBundle", {PERSISTENT, JSON}},
     {"ModelManager_ClearCache", {CLEAR_ON_MANAGER_START, BOOL}},
-    {"ModelManager_DownloadIndex", {CLEAR_ON_MANAGER_START | CLEAR_ON_ONROAD_TRANSITION, INT, "0"}},
+    {"ModelManager_DownloadIndex", {CLEAR_ON_MANAGER_START | CLEAR_ON_ONROAD_TRANSITION, INT}},
     {"ModelManager_Favs", {PERSISTENT | BACKUP, STRING}},
     {"ModelManager_LastSyncTime", {CLEAR_ON_MANAGER_START | CLEAR_ON_OFFROAD_TRANSITION, INT, "0"}},
     {"ModelManager_ModelsCache", {PERSISTENT | BACKUP, JSON}},
@@ -221,7 +222,6 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
 
     {"DynamicExperimentalControl", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"BlindSpot", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"ShowBlindspotOverlay", {PERSISTENT | BACKUP, BOOL, "1"}},
 
     // sunnypilot model params
     {"CameraOffset", {PERSISTENT | BACKUP, FLOAT, "0.0"}},
@@ -273,52 +273,4 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     {"TorqueParamsOverrideEnabled", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"TorqueParamsOverrideFriction", {PERSISTENT | BACKUP, FLOAT, "0.1"}},
     {"TorqueParamsOverrideLatAccelFactor", {PERSISTENT | BACKUP, FLOAT, "2.5"}},
-
-    // Blue Pilot
-    {"send_hands_free_cluster_msg", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"enable_human_turn_detection", {PERSISTENT | BACKUP, BOOL, "1"}},
-    {"lane_change_factor_high", {PERSISTENT | BACKUP, FLOAT, "0.85"}},
-    {"pc_blend_ratio_high_C_UI", {PERSISTENT | BACKUP, FLOAT, "0.4"}},
-    {"pc_blend_ratio_low_C_UI", {PERSISTENT | BACKUP, FLOAT, "0.4"}},
-    {"enable_lane_positioning", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"custom_path_offset", {PERSISTENT | BACKUP, FLOAT,"0.0"}},
-    {"enable_lane_full_mode", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"custom_profile", {PERSISTENT | BACKUP, INT, "0"}},
-    {"LC_PID_gain_UI", {PERSISTENT | BACKUP, FLOAT, "3.0"}},
-    {"disable_BP_lat_UI", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"disable_BP_long_UI", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"disable_downhill_comp_UI", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"FordFollowingGasROC", {PERSISTENT | BACKUP, FLOAT, "0.05"}},
-    {"FordFollowingAccelROC", {PERSISTENT | BACKUP, FLOAT, "0.025"}},
-    {"vbatt_pause_charging", {PERSISTENT | BACKUP, FLOAT, "11.8"}},
-    {"show_lead_speed", {PERSISTENT | BACKUP, BOOL, "1"}},
-    {"FordPrefShowRadarLeadOverlay", {PERSISTENT | BACKUP, BOOL, "1"}},
-    {"FordPrefRadarOverlaySize", {PERSISTENT | BACKUP, INT, "1"}},
-    {"FordPrefHybridBatteryStatus", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"FordPrefHybridPowerFlow", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"FordPrefHybridDriveGaugeSize", {PERSISTENT | BACKUP, INT, "1"}},
-    {"FordPrefHybridGaugeStyle", {PERSISTENT | BACKUP, STRING, "flat"}},
-    {"FordPrefHevDataAvailable", {CLEAR_ON_MANAGER_START, BOOL, "0"}},
-    {"FordPrefHevBattDataAvailable", {CLEAR_ON_MANAGER_START, BOOL, "0"}},
-    {"mici_complication", {PERSISTENT | BACKUP, INT, "1"}},
-    {"ShowBrakeStatus", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"FordPrefHybridPowerFlowAlternate", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"mici_hide_onroad_fade", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"mici_hide_onroad_border", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"BPHideOnroadBorder", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"BPShowConfidenceBall", {PERSISTENT | BACKUP, BOOL, "1"}},
-    {"BPAnimateSteeringWheel", {PERSISTENT | BACKUP, BOOL, "1"}},
-    {"BPUIDebugLog", {PERSISTENT, BOOL, "0"}},
-    {"Blindspot", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"BlinkerPauseLaneChange", {PERSISTENT | BACKUP, BOOL, "0"}},
-
-    // BluePilot Portal (Web Routes Server)
-    {"EnableWebRoutesServer", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"BPPortalPort", {PERSISTENT | BACKUP, INT, "8088"}},
-
-    // BluePilot UI
-    {"BPLastSeenVersion", {PERSISTENT, STRING}},
-
-    // WiFi Management
-    {"WifiFavoriteSSID", {PERSISTENT | BACKUP, STRING}},
 };

@@ -80,10 +80,6 @@ def use_sunnylink_uploader_shim(started, params, CP: car.CarParams) -> bool:
   """Shim for use_sunnylink_uploader to match the process manager signature."""
   return use_sunnylink_uploader(params)
 
-def is_snpe_model(started, params, CP: car.CarParams) -> bool:
-  """Check if the active model runner is SNPE."""
-  return bool(get_active_model_runner(params, not started) == custom.ModelManagerSP.Runner.snpe)
-
 def is_tinygrad_model(started, params, CP: car.CarParams) -> bool:
   """Check if the active model runner is SNPE."""
   return bool(get_active_model_runner(params, not started) == custom.ModelManagerSP.Runner.tinygrad)
@@ -100,14 +96,6 @@ def uploader_ready(started: bool, params: Params, CP: car.CarParams) -> bool:
     return only_offroad(started, params, CP)
 
   return always_run(started, params, CP)
-
-def portal_enabled(started: bool, params: Params, CP: car.CarParams) -> bool:
-  """BluePilot Portal - always run when enabled (rate-limited onroad)"""
-  return params.get_bool("EnableWebRoutesServer")
-
-def route_preprocessor_enabled(started: bool, params: Params, CP: car.CarParams) -> bool:
-  """Route preprocessor - only run when portal enabled and offroad"""
-  return params.get_bool("EnableWebRoutesServer") and only_offroad(started, params, CP)
 
 def or_(*fns):
   return lambda *args: operator.or_(*(fn(*args) for fn in fns))
@@ -178,7 +166,6 @@ procs = [
 procs += [
   # Models
   PythonProcess("models_manager", "sunnypilot.models.manager", only_offroad),
-  NativeProcess("modeld_snpe", "sunnypilot/modeld", ["./modeld"], and_(only_onroad, is_snpe_model)),
   NativeProcess("modeld_tinygrad", "sunnypilot/modeld_v2", ["./modeld"], and_(only_onroad, is_tinygrad_model)),
 
   # Backup
@@ -190,14 +177,6 @@ procs += [
 
   # locationd
   NativeProcess("locationd_llk", "sunnypilot/selfdrive/locationd", ["./locationd"], only_onroad),
-]
-
-# bluepilot
-procs += [
-  # BluePilot Portal (routes, video streaming, exports, system metrics)
-  PythonProcess("bp_portal", "bluepilot.backend.bp_portal", portal_enabled),
-  # Route preprocessor (runs in background during idle time)
-  PythonProcess("bp_route_preprocessor", "bluepilot.backend.routes.preprocessor", route_preprocessor_enabled),
 ]
 
 if os.path.exists("./github_runner.sh"):

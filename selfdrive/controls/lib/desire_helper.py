@@ -3,10 +3,6 @@ from openpilot.common.constants import CV
 from openpilot.common.realtime import DT_MDL
 from openpilot.sunnypilot.selfdrive.controls.lib.auto_lane_change import AutoLaneChangeController, AutoLaneChangeMode
 from openpilot.sunnypilot.selfdrive.controls.lib.lane_turn_desire import LaneTurnController
-#BluePilot
-from openpilot.sunnypilot.selfdrive.controls.lib.blinker_pause_lateral import BlinkerPauseLateral
-from openpilot.common.params import Params
-#BluePilot
 
 LaneChangeState = log.LaneChangeState
 LaneChangeDirection = log.LaneChangeDirection
@@ -55,10 +51,6 @@ class DesireHelper:
     self.alc = AutoLaneChangeController(self)
     self.lane_turn_controller = LaneTurnController(self)
     self.lane_turn_direction = TurnDirection.none
-    #BluePilot
-    self.blinker_pause_lateral = BlinkerPauseLateral(en_param = "BlinkerPauseLaneChange")
-    self.params = Params()
-    #BluePilot
 
   @staticmethod
   def get_lane_change_direction(CS):
@@ -76,14 +68,7 @@ class DesireHelper:
                                                left_blinker=carstate.leftBlinker, right_blinker=carstate.rightBlinker, v_ego=v_ego)
     self.lane_turn_direction = self.lane_turn_controller.get_turn_direction()
 
-    #BluePilot (use the BlinkerPauseLateral class to disable lane change with the same logic)
-    self.blinker_pause_lateral.get_params()
-    bp_pause_blinker = self.blinker_pause_lateral.update(carstate)
-    #BluePilot
-
-    if (not lateral_active or self.lane_change_timer > LANE_CHANGE_TIME_MAX or
-       self.alc.lane_change_set_timer == AutoLaneChangeMode.OFF or
-       bp_pause_blinker):
+    if not lateral_active or self.lane_change_timer > LANE_CHANGE_TIME_MAX or self.alc.lane_change_set_timer == AutoLaneChangeMode.OFF:
       self.lane_change_state = LaneChangeState.off
       self.lane_change_direction = LaneChangeDirection.none
     else:
