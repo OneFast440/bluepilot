@@ -4,7 +4,7 @@ Rad Racer 8-bit theme renderer for the TICI onroad view.
 Draws the retro scene around the (green) model road rendered by ModelRendererBP:
   - background: black sky, pixel star field, procedural city skyline at the horizon
   - roadside signs that scroll toward the viewer with vehicle speed
-  - sprites: yellow/green lead cars at the projected lead positions, red ego car
+  - sprites: yellow/green lead cars at the projected lead positions, gray ego truck
   - bottom gauge cluster: lead time, ground speed + speed limit, torque bar, lead speed
 
 Enabled via the BPRadRacerTheme param. Purely visual — no control-path impact.

@@ -16,9 +16,10 @@ GREEN_ROAD = rl.Color(72, 216, 0, 255)      # road line green
 TEAL = rl.Color(72, 216, 170, 255)          # sign faces / regen
 TAN = rl.Color(252, 216, 170, 255)          # city windows / highlights
 BLUE = rl.Color(72, 72, 255, 255)           # buildings / bridge
-RED = rl.Color(216, 40, 0, 255)             # ego car body
-RED_DARK = rl.Color(124, 8, 0, 255)         # ego car shading
-TAIL_RED = rl.Color(176, 32, 0, 255)        # taillights — slightly darker than body red
+RED = rl.Color(216, 40, 0, 255)             # torque bar outer segments
+AZURE = rl.Color(112, 134, 154, 255)        # ego truck body (Azure Gray as photographed: steel blue)
+AZURE_DARK = rl.Color(66, 82, 98, 255)      # ego truck shading
+TAIL_RED = rl.Color(176, 32, 0, 255)        # taillights — darker than the body colors
 YELLOW = rl.Color(252, 188, 60, 255)        # lead car body (yellow/teal variants)
 BLACK = rl.Color(0, 0, 0, 255)
 WHITE = rl.Color(236, 236, 236, 255)
@@ -76,24 +77,33 @@ GLYPH_H = 7
 GLYPH_SPACING = 1  # blank columns between glyphs, in font pixels
 
 # --- Sprites: rows of palette-key characters, '.' = transparent ---
-# Ego car (rear view, wide sports car). Keys: R=red, D=dark red, K=black, L=tail light
+# Ego car (rear view, 2023 F-150 Raptor R in Azure Gray): centered red roof
+# marker module, tall C-clamp taillights flush with the outer corners (red
+# wrapping a dark center), black tailgate applique running light-to-light with
+# stealth-gray FORD lettering in 3x3 glyphs, graphite bumper with black center
+# panel, through-bumper dual exhaust, and wide 37" tires poking past the bedsides.
+# Keys: O=azure gray body, D=dark shade, K=black, L=tail light, G=gray, W=white
 _EGO_CAR = [
-  "......RRRRRRRRRRRR......",
-  ".....RRKKKKKKKKKKRR.....",
-  ".....RKKKKKKKKKKKKR.....",
-  ".....RKKKKKKKKKKKKR.....",
-  "....RRRRRRRRRRRRRRRR....",
-  "..RRRRRRRRRRRRRRRRRRRR..",
-  ".RRRRRRRRRRRRRRRRRRRRRR.",
-  ".RLLRDDDDDDDDDDDDDDRLLR.",
-  ".RLLRDDDDDDDDDDDDDDRLLR.",
-  ".RRRRRRRRRRRRRRRRRRRRRR.",
-  ".KKKKKRRRRRRRRRRRRKKKKK.",
-  ".KKKKKDDDDDDDDDDDDKKKKK.",
-  ".KKKKK............KKKKK.",
-  "..KKK..............KKK..",
+  "........DDKLLLLKDD........",
+  "........OKKKKKKKKO........",
+  "........OKKKKKKKKO........",
+  "........OOOOOOOOOO........",
+  "..DDDDDDDDDDDDDDDDDDDDDD..",
+  "..LLOOOOOOOOOOOOOOOOOOLL..",
+  "..LLKKKKKKKKKKKKKKKKKKLL..",
+  "..LKKKGGGKGGGKGGGKGGKKKL..",
+  "..LKKKGGKKGKGKGGKKGKGKKL..",
+  "..LKKKGKKKGGGKGKGKGGKKKL..",
+  "..LLKKKKKKKKKKKKKKKKKKLL..",
+  "..LLDOOOOOOOOOOOOOOOODLL..",
+  "...GGGGGGGGKKKKGGGGGGGG...",
+  "...KKGGGGGGKWWKGGGGGGKK...",
+  ".KKKKKK.....KK.....KKKKKK.",
+  ".KKKKKK............KKKKKK.",
+  ".KKKKKK............KKKKKK.",
+  "..KKKK..............KKKK..",
 ]
-_EGO_CMAP = {'R': RED, 'D': RED_DARK, 'K': BLACK, 'L': TAIL_RED}
+_EGO_CMAP = {'O': AZURE, 'D': AZURE_DARK, 'K': BLACK, 'L': TAIL_RED, 'G': GRAY, 'W': WHITE}
 
 # Lead car (rear view, compact). Keys: B=body, S=body shade, K=tires/window, L=tail light
 _LEAD_CAR = [
