@@ -84,10 +84,10 @@ GLYPH_SPACING = 1  # blank columns between glyphs, in font pixels
 # panel, through-bumper dual exhaust, and wide 37" tires poking past the bedsides.
 # Keys: O=azure gray body, D=dark shade, K=black, L=tail light, G=gray, W=white
 _EGO_CAR = [
-  "........DDKLLLLKDD........",
-  "........OKKKKKKKKO........",
-  "........OKKKKKKKKO........",
-  "........OOOOOOOOOO........",
+  "......DDDDKLLLLKDDDD......",
+  "......OKKKKKKKKKKKKO......",
+  "......OKKKKKKKKKKKKO......",
+  "......OOOOOOOOOOOOOO......",
   "..DDDDDDDDDDDDDDDDDDDDDD..",
   "..LLOOOOOOOOOOOOOOOOOOLL..",
   "..LLKKKKKKKKKKKKKKKKKKLL..",
