@@ -94,6 +94,7 @@ class MiciAugmentedRoadViewBP(MiciCameraViewBP, AugmentedRoadView, BlindspotRend
     self._rad_racer_theme = RadRacerThemeMici()
     self._rad_racer_active = self._bp_params.get_bool("BPRadRacerTheme")
     self._rad_racer_param_counter = 0
+    self._hide_onroad_fade = self._bp_params.get_bool("mici_hide_onroad_fade")
 
   def _on_swipe_down(self):
     if not ui_state.is_onroad():
@@ -149,6 +150,7 @@ class MiciAugmentedRoadViewBP(MiciCameraViewBP, AugmentedRoadView, BlindspotRend
     if self._rad_racer_param_counter >= 60:
       self._rad_racer_param_counter = 0
       self._rad_racer_active = self._bp_params.get_bool("BPRadRacerTheme")
+      self._hide_onroad_fade = self._bp_params.get_bool("mici_hide_onroad_fade")
     if self._rad_racer_active:
       self._model_renderer.prepare_projection(self._content_rect)
       self._rad_racer_theme.render_background(self._content_rect, self._model_renderer)
@@ -163,8 +165,11 @@ class MiciAugmentedRoadViewBP(MiciCameraViewBP, AugmentedRoadView, BlindspotRend
         self._content_rect, self._model_renderer,
         self._content_rect.y + self._content_rect.height - 4)
 
-    # Fade out bottom overlay (only when engaged)
-    fade_alpha = self._fade_alpha_filter.update(ui_state.status != UIStatus.DISENGAGED)
+    # Fade out bottom overlay: engaged only, as a backdrop for the steering arc.
+    # Skipped when the arc is hidden (TorqueBar off) or Hide Onroad Fade is set.
+    show_fade = (ui_state.status != UIStatus.DISENGAGED and ui_state.torque_bar
+                 and not self._hide_onroad_fade)
+    fade_alpha = self._fade_alpha_filter.update(show_fade)
     if fade_alpha > 1e-2:
       rl.draw_texture_ex(self._fade_texture, rl.Vector2(self._content_rect.x, self._content_rect.y), 0.0, 1.0,
                          rl.Color(255, 255, 255, int(255 * fade_alpha)))
