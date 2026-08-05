@@ -2,6 +2,8 @@
 import json  # BluePilot: commIssue startup-window filter
 import logging  # BluePilot: LoggingIntegration below
 import os
+import re  # BluePilot: model-eval frame-drop threshold filter
+import time  # BluePilot: model-eval frame-drop rate limiting
 import traceback
 from datetime import datetime
 from enum import Enum
@@ -106,11 +108,44 @@ def _is_startup_comm_issue(formatted: str) -> bool:
   return isinstance(dt, (int, float)) and dt < _COMM_ISSUE_STARTUP_WINDOW_S
 
 
+# BluePilot: selfdrive/modeld/modeld.py and sunnypilot/modeld_v2/modeld.py (stock/sunnypilot,
+# unmodified by us — verified no "# BluePilot:" markers) log "skipping model eval. Dropped N
+# frames" via cloudlog.error() UNCONDITIONALLY on any vipc_dropped_frames > 0 — no rate-limit,
+# no dedup, one event per occurrence. In practice this floods GlitchTip with a wide spread of
+# values (dozens in the 20s-30s, up to 86 seen), not just a handful of small outliers — so a
+# magnitude cutoff alone isn't enough; even a genuinely large stall can repeat many times in one
+# rough drive. Two layers: drops <=75 frames (~3.75s at MODEL_RUN_FREQ=20Hz) are suppressed
+# outright as unremarkable for this fleet; anything larger is rate-limited to at most one report
+# per _MODEL_EVAL_DROP_REPORT_INTERVAL_S so a single bad drive can't spam dozens of alerts for
+# the same underlying condition. Rate-limit state is per-process (module-level), so it naturally
+# resets on each daemon restart (new boot/drive gets a fresh look).
+_MODEL_EVAL_DROP_PATTERN = re.compile(r"skipping model eval\. Dropped (\d+) frames")
+_MODEL_EVAL_DROP_THRESHOLD_FRAMES = 75  # ~3.75s at MODEL_RUN_FREQ=20Hz
+_MODEL_EVAL_DROP_REPORT_INTERVAL_S = 600  # at most one report per 10 min, even for large stalls
+_last_model_eval_drop_report_t = 0.0
+
+
+def _should_suppress_frame_drop(formatted: str) -> bool:
+  m = _MODEL_EVAL_DROP_PATTERN.search(formatted)
+  if m is None:
+    return False
+  if int(m.group(1)) <= _MODEL_EVAL_DROP_THRESHOLD_FRAMES:
+    return True
+  global _last_model_eval_drop_report_t
+  now = time.monotonic()
+  if now - _last_model_eval_drop_report_t < _MODEL_EVAL_DROP_REPORT_INTERVAL_S:
+    return True
+  _last_model_eval_drop_report_t = now
+  return False
+
+
 def _before_send(event: dict, hint: dict) -> dict | None:
   if event.get("tags", {}).get("daemon") in _UPSTREAM_ONLY_DAEMONS:
     return None
   formatted = event.get("logentry", {}).get("formatted", "")
   if _is_startup_comm_issue(formatted):
+    return None
+  if _should_suppress_frame_drop(formatted):
     return None
   if any(s in formatted for s in _NOISY_LOG_SUBSTRINGS):
     return None
